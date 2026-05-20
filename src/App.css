@@ -8,9 +8,16 @@
   background: #020617;
 }
 
+html {
+  width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
+  width: 100%;
   min-height: 100vh;
+  overflow-x: hidden;
   background:
     radial-gradient(circle at 10% 5%, rgba(59, 130, 246, 0.35), transparent 28%),
     radial-gradient(circle at 90% 20%, rgba(168, 85, 247, 0.28), transparent 30%),
@@ -19,7 +26,13 @@ body {
   color: #ffffff;
 }
 
+button,
+input {
+  font-family: inherit;
+}
+
 .page {
+  width: 100%;
   max-width: 1420px;
   margin: 0 auto;
   padding: 28px;
@@ -28,6 +41,7 @@ body {
 .header-card,
 .card,
 .summary-card {
+  width: 100%;
   background: rgba(255, 255, 255, 0.075);
   border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(22px);
@@ -49,20 +63,23 @@ body {
 
 .header-card h1 {
   margin: 0;
-  font-size: 38px;
+  font-size: clamp(28px, 4vw, 38px);
   font-weight: 950;
   letter-spacing: -1.2px;
+  line-height: 1.05;
 }
 
 .header-card p {
   margin: 8px 0 0;
   color: #cbd5e1;
+  font-size: clamp(15px, 2.5vw, 17px);
   font-weight: 500;
+  line-height: 1.4;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(360px, 1fr);
+  grid-template-columns: minmax(0, 1.8fr) minmax(340px, 1fr);
   gap: 24px;
   align-items: start;
 }
@@ -71,6 +88,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
 }
 
 .card-grid {
@@ -102,6 +120,7 @@ body {
 
 .field input {
   width: 100%;
+  max-width: 100%;
   height: 50px;
   border-radius: 17px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -130,8 +149,13 @@ body {
 }
 
 .date-field {
-  min-width: 230px;
+  width: 240px;
+  min-width: 240px;
   margin-bottom: 0;
+}
+
+.date-field input {
+  text-align: center;
 }
 
 .input-grid {
@@ -206,6 +230,7 @@ body {
   border: 1px solid rgba(147, 197, 253, 0.18);
   font-weight: 800;
   font-size: 14px;
+  line-height: 1.5;
 }
 
 .button-row {
@@ -216,6 +241,7 @@ body {
 }
 
 button {
+  width: 100%;
   height: 52px;
   border: none;
   border-radius: 19px;
@@ -256,15 +282,16 @@ button:disabled {
 }
 
 .table-wrap {
+  width: 100%;
   overflow-x: auto;
   border-radius: 20px;
 }
 
 table {
   width: 100%;
+  min-width: 850px;
   border-collapse: collapse;
   font-size: 14px;
-  min-width: 820px;
 }
 
 th,
@@ -313,30 +340,76 @@ tr:hover td {
   .header-card,
   .card,
   .summary-card {
-    border-radius: 24px;
     padding: 18px;
+    border-radius: 22px;
   }
 
   .header-card {
     flex-direction: column;
     align-items: stretch;
+    gap: 18px;
   }
 
   .header-card h1 {
-    font-size: 29px;
+    font-size: 28px;
+    line-height: 1;
+    word-break: normal;
   }
 
-  .card-grid,
-  .input-grid {
-    grid-template-columns: 1fr;
+  .header-card p {
+    font-size: 15px;
+    line-height: 1.4;
   }
 
   .date-field {
+    width: 100%;
     min-width: 100%;
+    margin-bottom: 0;
+  }
+
+  .date-field label {
+    text-align: center;
+  }
+
+  .date-field input {
+    width: 100%;
+    height: 48px;
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .layout,
+  .card-grid,
+  .input-grid,
+  .button-row {
+    grid-template-columns: 1fr;
+  }
+
+  .layout,
+  .form-area,
+  .card-grid {
+    gap: 18px;
+  }
+
+  .card h2,
+  .summary-card h2 {
+    font-size: 21px;
+    text-align: center;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  .field input {
+    height: 48px;
+    border-radius: 16px;
+    font-size: 16px;
   }
 
   .summary-row {
     font-size: 13px;
+    gap: 12px;
   }
 
   .summary-row strong {
@@ -347,7 +420,23 @@ tr:hover td {
     font-size: 15px;
   }
 
-  .button-row {
-    grid-template-columns: 1fr;
+  table {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 390px) {
+  .page {
+    padding: 10px;
+  }
+
+  .header-card,
+  .card,
+  .summary-card {
+    padding: 16px;
+  }
+
+  .header-card h1 {
+    font-size: 25px;
   }
 }
