@@ -18,6 +18,7 @@ type SalesForm = {
   todayLorryTrip: string;
   lastUptodateSales: string;
   lastUptodateLorry: string;
+  totalTransaction: string;
 };
 
 type Totals = {
@@ -30,6 +31,7 @@ type Totals = {
   bankInNextDay: number;
   uptodateSales: number;
   uptodateLorry: number;
+  averagePerTrans: number;
 };
 
 type SavedRecord = {
@@ -40,6 +42,7 @@ type SavedRecord = {
   bank_in_next_day: number;
   uptodate_sales: number;
   uptodate_lorry: number;
+  average_per_trans: number;
   created_at: string;
 };
 
@@ -61,6 +64,7 @@ const emptyForm: SalesForm = {
   todayLorryTrip: "",
   lastUptodateSales: "",
   lastUptodateLorry: "",
+  totalTransaction: "",
 };
 
 function toNumber(value: string): number {
@@ -116,6 +120,11 @@ function App() {
     const uptodateLorry =
       toNumber(form.todayLorryTrip) + toNumber(form.lastUptodateLorry);
 
+    const averagePerTrans =
+      toNumber(form.totalTransaction) > 0
+        ? totalDailySales / toNumber(form.totalTransaction)
+        : 0;
+
     return {
       totalCounterA,
       totalCounterB,
@@ -126,6 +135,7 @@ function App() {
       bankInNextDay,
       uptodateSales,
       uptodateLorry,
+      averagePerTrans,
     };
   }, [form]);
 
@@ -133,7 +143,7 @@ function App() {
     const { data, error } = await supabase
       .from("daily_sales")
       .select(
-        "id, sales_date, total_daily_sales, cash_need_bank_in, bank_in_next_day, uptodate_sales, uptodate_lorry, created_at"
+        "id, sales_date, total_daily_sales, cash_need_bank_in, bank_in_next_day, uptodate_sales, uptodate_lorry, average_per_trans, created_at"
       )
       .order("created_at", { ascending: false });
 
@@ -172,6 +182,7 @@ function App() {
       today_lorry_trip: toNumber(form.todayLorryTrip),
       last_uptodate_sales: toNumber(form.lastUptodateSales),
       last_uptodate_lorry: toNumber(form.lastUptodateLorry),
+      total_transaction: toNumber(form.totalTransaction),
 
       total_counter_a: totals.totalCounterA,
       total_counter_b: totals.totalCounterB,
@@ -182,6 +193,7 @@ function App() {
       bank_in_next_day: totals.bankInNextDay,
       uptodate_sales: totals.uptodateSales,
       uptodate_lorry: totals.uptodateLorry,
+      average_per_trans: totals.averagePerTrans,
     };
 
     const { error } = await supabase.from("daily_sales").insert(newRecord);
@@ -255,6 +267,11 @@ function App() {
 
             <div className="input-grid">
               <MoneyInput
+                label="Total transaction of the day"
+                value={form.totalTransaction}
+                onChange={(value) => updateField("totalTransaction", value)}
+              />
+              <MoneyInput
                 label="1st bank in amount"
                 value={form.firstBankIn}
                 onChange={(value) => updateField("firstBankIn", value)}
@@ -288,6 +305,7 @@ function App() {
           <SummaryRow label="Bank In Next Day" value={totals.bankInNextDay} bold />
           <SummaryRow label="Up-to-date Sales" value={totals.uptodateSales} bold />
           <SummaryRow label="Up-to-date Lorry" value={totals.uptodateLorry} bold />
+          <SummaryRow label="Average Per Transaction" value={totals.averagePerTrans} bold />
 
           {message && <p className="status-message">{message}</p>}
 
@@ -318,6 +336,7 @@ function App() {
                   <th>Bank In Next Day</th>
                   <th>Up-to-date Sales</th>
                   <th>Up-to-date Lorry</th>
+                  <th>Average / Trans</th>
                 </tr>
               </thead>
               <tbody>
@@ -329,6 +348,7 @@ function App() {
                     <td>{money(record.bank_in_next_day)}</td>
                     <td>{money(record.uptodate_sales)}</td>
                     <td>{money(record.uptodate_lorry)}</td>
+                    <td>{money(record.average_per_trans)}</td>
                   </tr>
                 ))}
               </tbody>
